@@ -1,0 +1,7 @@
+xtide-nearest (1.0.1-1) unstable; urgency=medium
+
+  * Build from Debian dependencies for Bookworm and Trixie.
+  * Build and install-test amd64, arm64 and armhf packages.
+  * Publish installable Debian source packages alongside the binaries.
+
+ -- Bareboat Necessities <bareboat-necessities@users.noreply.github.com>  Thu, 03 Dec 2026 16:45:00 +0000

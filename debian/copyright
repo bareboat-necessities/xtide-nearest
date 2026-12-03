@@ -1,0 +1,23 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: xtide-nearest
+Source: https://github.com/bareboat-necessities/xtide-nearest
+
+Files: *
+Copyright: xtide-nearest contributors
+License: GPL-3
+ This program is free software licensed under the GNU General Public License,
+ version 3. The complete license text is in /usr/share/common-licenses/GPL-3.
+
+Files: libtcd/*
+Copyright: public domain, see libtcd/COPYING
+License: public-domain
+ Libtcd is released to the public domain. The build-system scripts shipped
+ in the upstream source archive carry their respective license notices.
+
+Files: xtide/*
+Copyright: 1998 David Flater and XTide contributors
+License: GPL-3
+ This program is free software licensed under the GNU General Public License,
+ version 3. The complete license text is in /usr/share/common-licenses/GPL-3.
+ The bundled Dstr and build-system files retain their own notices in the
+ accompanying source archive.

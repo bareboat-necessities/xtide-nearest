@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+build_dir := $(CURDIR)/package-build
+private_prefix := $(build_dir)/prefix
+private_program := /usr/lib/xtide-nearest/tide
+parallel_jobs = $(or $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS))),1)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p "$(build_dir)/libtcd" "$(build_dir)/xtide"
+	cd "$(build_dir)/libtcd" && ../../libtcd/configure --prefix="$(private_prefix)" --disable-shared
+	$(MAKE) -j$(parallel_jobs) -C "$(build_dir)/libtcd" install
+	cd "$(build_dir)/xtide" && CPPFLAGS="$(CPPFLAGS) -I$(private_prefix)/include" \
+		LDFLAGS="$(LDFLAGS) -L$(private_prefix)/lib" \
+		../../xtide/configure --without-x --disable-shared
+	dh_auto_configure -- -DXTN_USE_SYSTEM_CLI11=ON -DTCD_ROOT="$(private_prefix)" \
+		-DXTN_DEFAULT_TIDE_BIN="$(private_program)"
+
+override_dh_auto_build:
+	$(MAKE) -j$(parallel_jobs) -C "$(build_dir)/xtide" tide
+	dh_auto_build
+
+override_dh_auto_install:
+	dh_auto_install
+	install -D -m 0755 "$(build_dir)/xtide/tide" "debian/xtide-nearest$(private_program)"
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf "$(build_dir)"

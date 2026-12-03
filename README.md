@@ -179,3 +179,16 @@ Update + install
 sudo apt-get update
 sudo apt-get install xtide-nearest
 ```
+
+### EmbarcOS Debian packages
+
+The [EmbarcOS APT setup guide](https://github.com/EmbarcOS/embarcos-repo-deb/blob/main/docs/debian-apt-setup.md)
+shows how to install `xtide-nearest` on Debian Bookworm or Trixie.
+The package includes a private `tide` prediction executable and links
+libtcd statically. Pass a compatible harmonics file with `--tcd`, as in
+the examples above.
+`xtide-nearest-src` installs the Debian source files under `/usr/src/xtide-nearest/`.
+
+Debian release tags have the form `debian-vX.Y.Z` and are published after
+all Bookworm and Trixie targets pass their installation tests. The existing
+portable and OpenWrt downloads use the `vX.Y.Z` release tags.

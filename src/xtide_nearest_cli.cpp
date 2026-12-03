@@ -138,7 +138,7 @@ int main(int argc, char** argv) {
   cmd_predict->add_option("--begin", begin, "Begin time: \"YYYY-MM-DD HH:MM\"")->required();
   cmd_predict->add_option("--end", end, "End time: \"YYYY-MM-DD HH:MM\"")->required();
   cmd_predict->add_option("--step", step, "Step interval for raw mode: \"HH:MM\"")->default_val("00:10");
-  cmd_predict->add_option("--tide-bin", tide_bin, "Path to tide(1) executable")->default_val("tide");
+  cmd_predict->add_option("--tide-bin", tide_bin, "Path to tide(1) executable")->default_val(XTN_DEFAULT_TIDE_BIN);
   cmd_predict->add_option("--mode", mode, "tide -m mode (default r)")->default_val("r");
   cmd_predict->add_option("--format", format, "tide -f format (default c)")->default_val("c");
   cmd_predict->add_flag("--utc", utc, "Coerce timestamps to UTC (tide -z y)");

@@ -4,15 +4,21 @@ project(xtide_nearest VERSION 0.2.0 LANGUAGES C CXX)
 
 option(XTN_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 
-include(FetchContent)
+option(XTN_USE_SYSTEM_CLI11 "Build with an installed CLI11 package" OFF)
+set(XTN_DEFAULT_TIDE_BIN "tide" CACHE STRING "Default XTide executable")
 
 # ---- CLI11 (CLI only) ----
-FetchContent_Declare(
-  CLI11
-  GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git
-  GIT_TAG v2.4.2
-)
-FetchContent_MakeAvailable(CLI11)
+if(XTN_USE_SYSTEM_CLI11)
+  find_package(CLI11 CONFIG REQUIRED)
+else()
+  include(FetchContent)
+  FetchContent_Declare(
+    CLI11
+    GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git
+    GIT_TAG v2.4.2
+  )
+  FetchContent_MakeAvailable(CLI11)
+endif()
 
 # ---- libtcd ----
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")
@@ -62,6 +68,7 @@ add_executable(xtide-nearest
 )
 
 target_compile_features(xtide-nearest PRIVATE cxx_std_20)
+target_compile_definitions(xtide-nearest PRIVATE XTN_DEFAULT_TIDE_BIN="${XTN_DEFAULT_TIDE_BIN}")
 
 target_link_libraries(xtide-nearest
   PRIVATE
