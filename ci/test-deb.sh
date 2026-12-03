@@ -40,7 +40,7 @@ grep -F 'The Battery' "$work/station"
 xtide-nearest --lat 40.7000 --lon -74.0120 --tcd "$data" \
     predict --kind tide --begin '2026-01-22 00:00' --end '2026-01-22 00:30' \
     --step 00:10 > "$work/predictions.csv"
-test "$(grep -c '^The Battery.*,[0-9][0-9]*,' "$work/predictions.csv")" -eq 3
+test "$(grep -Ec '^"?The Battery.*,[0-9][0-9]*,' "$work/predictions.csv")" -eq 3
 
 if [[ "$arch" = amd64 ]]; then
     source_package="$directory/xtide-nearest-src_${version}_all.deb"
