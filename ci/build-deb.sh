@@ -47,8 +47,9 @@ dpkg --compare-versions "$version" gt 1.0.0-1
 
 orig_stem="$work/xtide-nearest_$upstream_version.orig"
 if [[ "$arch" = amd64 ]]; then
-    (cd "$work" && tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --numeric-owner \
-        --owner=0 --group=0 --exclude=xtide-nearest/debian \
+    # Bookworm and Trixie use different xz defaults; share one byte-identical source archive.
+    (cd "$work" && XZ_OPT=--threads=1 tar --format=gnu --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
+        --numeric-owner --owner=0 --group=0 --exclude=xtide-nearest/debian \
         --transform="s,^xtide-nearest,xtide-nearest-$upstream_version," \
         -cJf "$orig_stem.tar.xz" xtide-nearest)
 fi
