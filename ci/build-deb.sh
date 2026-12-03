@@ -56,7 +56,7 @@ bash ci/fetch-archive.sh libtcd-2.2.7-r3.tar.xz "$orig_stem-libtcd.tar.xz"
 bash ci/fetch-archive.sh xtide-2.16.tar.xz "$orig_stem-xtide.tar.xz"
 for component in libtcd xtide; do
     mkdir "$component"
-    tar -xf "$orig_stem-$component.tar.xz" --strip-components=1 -C "$component"
+    tar --no-same-owner -xf "$orig_stem-$component.tar.xz" --strip-components=1 -C "$component"
 done
 
 {

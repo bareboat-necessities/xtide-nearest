@@ -29,7 +29,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export XDG_CACHE_HOME="$work/cache"
 bash "$(dirname "$0")/fetch-archive.sh" harmonics-dwf-20251228-free.tar.xz "$work/harmonics.tar.xz"
-tar -xf "$work/harmonics.tar.xz" -C "$work"
+tar --no-same-owner -xf "$work/harmonics.tar.xz" -C "$work"
 data="$work/harmonics-dwf-20251228/harmonics-dwf-20251228-free.tcd"
 test -s "$data"
 

@@ -9,6 +9,6 @@ case "$name" in
     harmonics-dwf-20251228-free.tar.xz) checksum=7639d4bb8311a66d75e1de45c69c908c46b26b24c6a305c0050b6cc16933f980 ;;
     *) echo "Unsupported archive: $name" >&2; exit 1 ;;
 esac
-curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
+curl --fail --silent --show-error --location --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 \
     "https://flaterco.com/files/xtide/$name" --output "$destination"
 printf '%s  %s\n' "$checksum" "$destination" | sha256sum --check

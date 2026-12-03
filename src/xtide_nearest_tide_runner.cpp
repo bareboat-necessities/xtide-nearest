@@ -64,15 +64,8 @@ std::string shell_quote_double(std::string s) {
   return out;
 }
 
-bool is_tcd_file_ext(const fs::path& p) {
-  if (!p.has_extension()) return false;
-  auto ext = p.extension().string();
-  for (auto& c : ext) c = (char)std::tolower((unsigned char)c);
-  return ext == ".tcd";
-}
-
-// XTide expects HFILE_PATH = path list of directories containing .tcd files.
-// Put preferred directory first (station’s own .tcd dir) to avoid name collisions.
+// Use database paths directly so XTide does not index adjacent documentation.
+// Put the station's database first to resolve duplicate station names.
 std::string join_hfile_path(const std::vector<fs::path>& tcd_files, const fs::path& prefer_tcd_file) {
 #ifdef _WIN32
   const char sep = ';';
@@ -91,37 +84,32 @@ std::string join_hfile_path(const std::vector<fs::path>& tcd_files, const fs::pa
     return a;
   };
 
-  auto norm_dir = [&](fs::path p) -> fs::path {
-    if (p.has_extension() && is_tcd_file_ext(p)) p = p.parent_path();
-    if (p.empty()) p = fs::path(".");
-    return norm_abs(p);
-  };
+  std::vector<std::string> files;
 
-  std::vector<std::string> dirs;
-
-  auto push_unique = [&](const fs::path& d) {
-    std::string ds = d.string();
+  auto push_unique = [&](const fs::path& path) {
+    if (path.empty()) return;
+    auto normalized = norm_abs(path).string();
 #ifdef _WIN32
-    std::string key = ds;
+    auto key = normalized;
     for (auto& c : key) c = (char)std::tolower((unsigned char)c);
-    for (const auto& existing : dirs) {
-      std::string ex = existing;
-      for (auto& c : ex) c = (char)std::tolower((unsigned char)c);
-      if (ex == key) return;
+    for (const auto& existing : files) {
+      auto existing_key = existing;
+      for (auto& c : existing_key) c = (char)std::tolower((unsigned char)c);
+      if (existing_key == key) return;
     }
 #else
-    for (const auto& existing : dirs) if (existing == ds) return;
+    for (const auto& existing : files) if (existing == normalized) return;
 #endif
-    dirs.push_back(std::move(ds));
+    files.push_back(std::move(normalized));
   };
 
-  if (!prefer_tcd_file.empty()) push_unique(norm_dir(prefer_tcd_file));
-  for (const auto& p : tcd_files) push_unique(norm_dir(p));
+  push_unique(prefer_tcd_file);
+  for (const auto& file : tcd_files) push_unique(file);
 
   std::ostringstream oss;
-  for (size_t i = 0; i < dirs.size(); ++i) {
+  for (size_t i = 0; i < files.size(); ++i) {
     if (i) oss << sep;
-    oss << dirs[i];
+    oss << files[i];
   }
   return oss.str();
 }
