@@ -1,0 +1,16 @@
+Source: xtide-nearest
+Section: utils
+Priority: optional
+Maintainer: Bareboat Necessities <bareboat-necessities@users.noreply.github.com>
+Build-Depends: cmake (>= 3.20), debhelper-compat (= 13), libcli11-dev, libpng-dev, zlib1g-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/bareboat-necessities/xtide-nearest
+
+Package: xtide-nearest
+Architecture: any
+Depends: tzdata, ${shlibs:Depends}, ${misc:Depends}
+Description: Find the nearest XTide station and generate predictions
+ Finds the nearest tide or current station to a geographic coordinate
+ in XTide harmonics databases. It invokes the packaged XTide tide program and
+ emits tide or current predictions as CSV or JSON.

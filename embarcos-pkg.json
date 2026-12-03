@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "url": "https://github.com/bareboat-necessities/xtide-nearest",
+  "release_tag": "debian-v1.0.1",
+  "name": "xtide-nearest",
+  "description": "Find the nearest XTide tide or current station and generate predictions for a location."
+}
