@@ -126,7 +126,7 @@ int main(int argc, char** argv) {
   std::string begin;
   std::string end;
   std::string step = "00:10";
-  std::string tide_bin = "tide";
+  std::string tide_bin = XTN_DEFAULT_TIDE_BIN;
   std::string mode = "r";
   std::string format = "c";
   bool utc = false;
